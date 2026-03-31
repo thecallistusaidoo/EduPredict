@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPredict - Student Performance Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <header class="dashboard-header">
+        <div>
+            <h1>EduPredict - Student Performance Dashboard</h1>
+            <p>Upload a CSV file to predict pass or fail and view analytics.</p>
+        </div>
+    </header>
+
+    <div class="upload-section card">
+        <h3>Upload CSV File</h3>
+
+        <div id="dropZone" class="drop-zone">
+            <p id="dropZoneText">Drag and drop your CSV file here</p>
+            <p class="drop-subtext">or</p>
+            <label for="csvFile" class="custom-file-label">Choose CSV File</label>
+            <input type="file" id="csvFile" accept=".csv">
+            <p id="selectedFileName" class="selected-file-name">No file selected</p>
+        </div>
+
+        <div class="upload-actions">
+            <div class="upload-buttons">
+                <button onclick="uploadFile()">Predict</button>
+                <button onclick="downloadCSV()">Download Results</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="errorBox" class="error-box" style="display:none;"></div>
+
+    <section class="summary-grid">
+        <div class="card stat-card">
+            <h4>Total Students</h4>
+            <p id="totalStudents">0</p>
+        </div>
+        <div class="card stat-card">
+            <h4>Pass</h4>
+            <p id="passCount">0</p>
+        </div>
+        <div class="card stat-card">
+            <h4>Fail</h4>
+            <p id="failCount">0</p>
+        </div>
+        <div class="card stat-card">
+            <h4>Pass Rate</h4>
+            <p id="passRate">0%</p>
+        </div>
+        <div class="card stat-card">
+            <h4>Avg Attendance</h4>
+            <p id="avgAttendance">0</p>
+        </div>
+        <div class="card stat-card">
+            <h4>Avg Grade</h4>
+            <p id="avgGrade">0</p>
+        </div>
+        <div class="card stat-card risk-card">
+            <h4>At-Risk Students</h4>
+            <p id="riskCount">0</p>
+        </div>
+    </section>
+
+    <section class="content-grid top-grid">
+        <div class="card chart-container">
+            <h3>Pass vs Fail</h3>
+            <div class="chart-box small-chart">
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card model-card">
+            <h3>Model Information</h3>
+            <div class="model-info-grid">
+                <div class="model-info-item">
+                    <span class="label">Model Used</span>
+                    <span class="value" id="modelName">-</span>
+                </div>
+                <div class="model-info-item">
+                    <span class="label">Training Records</span>
+                    <span class="value" id="trainingRecords">0</span>
+                </div>
+                <div class="model-info-item">
+                    <span class="label">Accuracy</span>
+                    <span class="value" id="accuracy">0%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chart-grid">
+        <div class="card chart-container">
+            <h3>Attendance Distribution</h3>
+            <div class="chart-box">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card chart-container">
+            <h3>Grade Distribution</h3>
+            <div class="chart-box">
+                <canvas id="gradeChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card chart-container">
+            <h3>Test Score Distribution</h3>
+            <div class="chart-box">
+                <canvas id="scoreChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card chart-container">
+            <h3>Prediction Breakdown</h3>
+            <div class="chart-box">
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="table-topbar">
+            <h3>Prediction Results</h3>
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="Search by Student ID">
+                <select id="filterSelect">
+                    <option value="All">All</option>
+                    <option value="Pass">Pass</option>
+                    <option value="Fail">Fail</option>
+                </select>
+            </div>
+        </div>
+
+        <p class="showing-text">Showing <span id="shownCount">0 of 0</span></p>
+
+        <div id="emptyState" class="empty-state">
+            No prediction data yet. Upload a CSV file to see results.
+        </div>
+        
+        <div class="table-wrapper">
+            <table id="resultTable">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Attendance</th>
+                        <th>Grade</th>
+                        <th>Test Score</th>
+                        <th>Prediction</th>
+                        <th>Risk Level</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="view-more-wrap">
+            <button id="viewMoreBtn" style="display:none;">View More</button>
+        </div>
+    </section>
+</div>
+
+<div id="loadingSpinner" class="spinner-overlay" style="display:none;">
+    <div class="spinner"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
